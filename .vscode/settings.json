@@ -143,8 +143,18 @@
   // JavaScript/TypeScript IntelliSense configuration
   "javascript.suggest.paths": true,
   "typescript.suggest.paths": true,
-  "typescript.preferences.includePackageJsonAutoImports": "on",
-  "javascript.preferences.includePackageJsonAutoImports": "on",
+  // RSpade JavaScript never uses `import` (bundles are concatenated), so the language
+  // service gets no package.json crawl, no automatic type downloads, and watches per
+  // directory with the dependency and generated trees left out - over a network share
+  // (SMB) its per-file watching is polling, hundreds of requests a second.
+  "typescript.preferences.includePackageJsonAutoImports": "off",
+  "javascript.preferences.includePackageJsonAutoImports": "off",
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "typescript.tsserver.watchOptions": {
+    "watchFile": "useFsEventsOnParentDirectory",
+    "watchDirectory": "useFsEvents",
+    "excludeDirectories": ["**/node_modules", "**/vendor", "**/storage", "**/build", "**/app/RSpade/resource"]
+  },
 
   // Emmet support for Blade
   "emmet.includeLanguages": {
